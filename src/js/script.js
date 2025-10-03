@@ -5,32 +5,44 @@ async function getUsers() {
   try {
     const response = await fetch(API);
     const data = await response.json()
+    usersTable.innerHTML = " "
 
     data.forEach(user => {
-      const users = document.createElement('div')
-      users.innerHTML = `
-      <div class="flex flex-row mt-3 bg-gray-200 h-[60px] border border-r-0 border-l-0 border-t-gray-300 border-b-gray-300 items-center justify-between px-1">
-        <h3 class="text-[15px] font-[500]">${user.id}</h3>
-        <p class="text-[15px]">${user.name}</p>
-        <p class="text-[15px]">${user.lastName}</p>
-        <p class="text-[15px]">${user.locate}</p>
-        <p class="text-[15px]">${user.birthday}</p>
-        <p class="text-[15px]">${user.position}</p>
-        <p class="text-[15px]">${user.positionType}</p>
-        <p class="text-[15px]">${user.salary}$</p>
-        <p class="text-[15px]">${user.isMarried}</p>
-        <div class="flex gap-1">
-          <button class="w-[50px] h-[35px] cursor-pointer bg-blue-500 text-white rounded">Edit</button>
-          <button class="w-[70px] h-[35px] cursor-pointer bg-red-600 text-white rounded">Delete</button>
-        </div>
-      </div>
+      const row = document.createElement('tr')
+      row.className = "bg-gray-100"
+      row.innerHTML = `
+        <td class="border-t-[1px] border-t-gray-300 border-b-[1px] border-b-gray-300 px-4 py-3">${user.id}</td>
+        <td class="border-t-[1px] border-t-gray-300 border-b-[1px] border-b-gray-300 px-4 py-3">${user.name}</td>
+        <td class="border-t-[1px] border-t-gray-300 border-b-[1px] border-b-gray-300 px-4 py-3">${user.lastName}</td>
+        <td class="border-t-[1px] border-t-gray-300 border-b-[1px] border-b-gray-300 px-4 py-3">${user.locate}</td>
+        <td class="border-t-[1px] border-t-gray-300 border-b-[1px] border-b-gray-300 px-4 py-3">${user.birhday}</td>
+        <td class="border-t-[1px] border-t-gray-300 border-b-[1px] border-b-gray-300 px-4 py-3">${user.position}</td>
+        <td class="border-t-[1px] border-t-gray-300 border-b-[1px] border-b-gray-300 px-4 py-3">${user.positionType}</td>
+        <td class="border-t-[1px] border-t-gray-300 border-b-[1px] border-b-gray-300 px-4 py-3">${user.salary}</td>
+        <td class="border-t-[1px] border-t-gray-300 border-b-[1px] border-b-gray-300 px-4 py-3">${user.isMarried}</td>
+        <td class="border-t-[1px] border-t-gray-300 border-b-[1px] border-b-gray-300 px-4 py-3">
+          <button class="bg-blue-500 text-white px-3 py-1 rounded">Edit</button>
+          <button onclick="deleteUser(${user.id})" class="bg-red-500 text-white px-3 py-1 rounded ml-2">Delete</button>
+        </td>
       `
-      usersTable.appendChild(users)
-
+      usersTable.appendChild(row)
     });
 
   } catch (error) {
     console.error('Xatolik', error)
+  }
+}
+
+async function deleteUser(id) {
+  if (confirm("O'chirishni xohlaysizmi ?")) {
+    try {
+      await fetch(`${API}/${id}`, {
+        method: "DELETE"
+      })
+    } catch (error) {
+      console.error("Ma'lumot o'chirilmadi:", error)
+    }
+    getUsers()
   }
 }
 
