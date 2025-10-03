@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="../src/css/output.css">
+  <script src="../src/js/script.js" defer></script>
+</head>
+
+<body class="font-primary">
+
+  <header class="container mt-5 fle">
+    <nav class="flex flex-row items-center justify-between">
+      <div>
+        <input type="text" placeholder="F.I.Sh"
+          class="w-[800px] h-10 border border-[#c1c3c5] text-[17px] rounded-l-sm pl-3 outline-none">
+      </div>
+      <div>
+        <select class="w-[210px] h-10 bg-blue-500  text-white text-center cursor-pointer">
+          <option class="hover:bg-blue-400 outline-none" value="">Lavozim turini tanlang</option>
+          <option class="hover:bg-blue-400 outline-none" value="Junior">Junior</option>
+          <option class="hover:bg-blue-400 outline-none" value="Middle">Middle</option>
+          <option class="hover:bg-blue-400 outline-none" value="Senior">Senior</option>
+        </select>
+      </div>
+      <div>
+        <select class="w-[170px] h-10 bg-gray-500  text-white text-center cursor-pointer">
+          <option class="hover:bg-blue-400 outline-none" value="">Manzilni tanlang</option>
+          <option class="hover:bg-blue-400 outline-none" value="Bukhara">Bukhara</option>
+          <option class="hover:bg-blue-400 outline-none" value="Samarkand">Samarkand</option>
+          <option class="hover:bg-blue-400 outline-none" value="Toshkent">Toshkent</option>
+          <option class="hover:bg-blue-400 outline-none" value="Farg'ona">Farg'ona</option>
+        </select>
+      </div>
+      <div>
+        <button class="w-[100px] h-10 bg-green-700 text-white rounded-r-sm cursor-pointer">Qo'shish</button>
+      </div>
+    </nav>
+  </header>
+  <section class="container mt-10">
+    <table class=" border-b border-[#c1c3c5]">
+      <tr class="flex gap-18 pb-2">
+        <th class="font-[600] ">No</th>
+        <th class="font-[600] ">Ism</th>
+        <th class="font-[600] ">Familiya</th>
+        <th class="font-[600] ">Manzil</th>
+        <th class="font-[600] ">Tug'ilgan kuni</th>
+        <th class="font-[600] ">Lavozim</th>
+        <th class="font-[600] ">Lavozim turi</th>
+        <th class="font-[600] ">Maosh</th>
+        <th class="font-[600] ">Uylanganmi</th>
+        <th class="font-[600]">Faoliyat</th>
+      </tr>
+    </table>
+
+    <div id="usersTable">
+
+    </div>
+  </section>
+
+</body>
+
+</html>
