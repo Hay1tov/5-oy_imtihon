@@ -3,6 +3,8 @@ const usersTable = document.getElementById('usersTable')
 const userModal = document.getElementById('userModal')
 const userForm = document.getElementById('userForm')
 const closeModal = document.getElementById('closeModal')
+const addUserBtn = document.getElementById("addUser");
+
 
 async function getUsers() {
   try {
@@ -97,5 +99,19 @@ async function deleteUser(id) {
     getUsers()
   }
 }
+
+addUserBtn.addEventListener("click", () => {
+  document.getElementById("userId").value = "";
+  document.getElementById("name").value = "";
+  document.getElementById("lastName").value = "";
+  document.getElementById("locate").value = "Samarqand";
+  document.getElementById("birthday").value = "";
+  document.getElementById("position").value = "React";
+  document.getElementById("positionType").value = "junior";
+  document.getElementById("salary").value = "";
+  document.getElementById("isMarried").checked = false;
+  
+  userModal.classList.remove("hidden");
+});
 
 getUsers()
