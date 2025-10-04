@@ -36,17 +36,14 @@ async function getUsers() {
   }
 }
 
-// 🔹 Modalni yopish
 closeModal.addEventListener("click", () => {
   userModal.classList.add("hidden")
 })
 
-// 🔹 Edit tugmasi
 async function editUser(id) {
   const res = await fetch(`${API}/${id}`)
   const user = await res.json()
 
-  // inputlarni to‘ldirish
   document.getElementById("userId").value = user.id
   document.getElementById("name").value = user.name
   document.getElementById("lastName").value = user.lastName
@@ -57,11 +54,9 @@ async function editUser(id) {
   document.getElementById("salary").value = user.salary
   document.getElementById("isMarried").checked = user.isMarried
 
-  // modalni ochish
   userModal.classList.remove("hidden")
 }
 
-// 🔹 Form saqlash
 userForm.addEventListener("submit", async (e) => {
   e.preventDefault()
 
@@ -79,14 +74,12 @@ userForm.addEventListener("submit", async (e) => {
   }
 
   if (id) {
-    // Edit
     await fetch(`${API}/${id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(newUser)
     })
   } else {
-    // Add
     await fetch(API, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -98,7 +91,6 @@ userForm.addEventListener("submit", async (e) => {
   getUsers()
 })
 
-// Delete
 async function deleteUser(id) {
   if (confirm("O'chirishni xohlaysizmi?")) {
     await fetch(`${API}/${id}`, { method: "DELETE" })
